@@ -4,7 +4,7 @@
 
 ## 特性
 
-* **28 个外设/传感器驱动**：DHT11、W25QXX、BME280、JY61P 等，数据驱动清单（`src/em_driver/`），板级 port 可注入
+* **30 个外设/传感器驱动**：DHT11、W25QXX、BME280、JY61P 等，数据驱动清单（`src/em_driver/`），板级 port 可注入
 * **传输协议栈**：XMODEM / YMODEM，配套 dstream 数据流抽象
 * **交互式 shell**：命令注册、参数解析，易于挂载调试命令
 * **基础设施**：CRC（MODBUS/XMODEM/IEEE）、软定时器、内存池、调试打印、日志
