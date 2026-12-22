@@ -1,6 +1,6 @@
 # libca-em CI（Linux + Windows × x86 / x64 / aarch64）
 #
-# 范围：全部 em 模块 + unittests/ 下 62 个主机可跑的 test-* 二进制
+# 范围：全部 em 模块 + unittests/ 下 64 个主机可跑的 test-* 二进制
 # （自研 em_test 框架，成功退出 0，失败非 0）。
 #
 # 说明：
