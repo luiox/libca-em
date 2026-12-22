@@ -4,6 +4,6 @@ function get_handler()
     return source_handler.make({
         name = "em_crypto",
         deps = {"em_base"},
-        sources = {"base64.c", "crypto.c"}
+        sources = {"aes.c", "aes_cmac.c", "base64.c", "crypto.c"}
     })
 end

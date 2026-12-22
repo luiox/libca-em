@@ -4,12 +4,13 @@
 
 ## 特性
 
-* **28 个外设/传感器驱动**：DHT11、W25QXX、BME280、JY61P 等，数据驱动清单（`src/em_driver/`），板级 port 可注入
+* **30 个外设/传感器驱动**：DHT11、W25QXX、BME280、JY61P 等，数据驱动清单（`src/em_driver/`），板级 port 可注入
 * **传输协议栈**：XMODEM / YMODEM，配套 dstream 数据流抽象
 * **交互式 shell**：命令注册、参数解析，易于挂载调试命令
 * **基础设施**：CRC（MODBUS/XMODEM/IEEE）、软定时器、内存池、调试打印、日志
+* **加密组件**：AES-128/192/256（CBC）、AES-CMAC（RFC 4493）、Base64、加密器抽象（null/xor）
 * **std/custom 双实现**：string_util/memory_util 等可按模块配置切换
-* **62 个主机可跑单测**，CI 覆盖 Linux + Windows；MCU 交叉编译由消费工程验证
+* **64 个主机可跑单测**，CI 覆盖 Linux + Windows；MCU 交叉编译由消费工程验证
 
 ## 使用
 
@@ -39,7 +40,7 @@ target("app")
 ```sh
 xmake f -y
 xmake -y
-xmake test        # 62 项单测（em_test 规则自动注册）
+xmake test        # 64 项单测（em_test 规则自动注册）
 
 xmake f --with_demo=y -y && xmake -y && xmake run demo_led_extern   # demo（需 arm-none-eabi）
 ```

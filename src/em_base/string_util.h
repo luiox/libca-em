@@ -116,15 +116,22 @@ static inline usize str_len(const char* str)
 
 /// @brief 获取字符串长度（带最大长度限制，更安全）
 ///
+/// 自行遍历而非调用 POSIX `strnlen`：`strnlen` 在 strict C99（`-std=c99`）下
+/// 不被 glibc 声明，新工具链会直接编译失败。
+///
 /// @param str 字符串指针
 /// @param max_len 最大检查长度
 /// @return usize 字符串长度，若 str 为 NULL 返回 0
 static inline usize str_nlen(const char* str, usize max_len)
 {
+    usize len = 0;
     if (!str) {
         return 0;
     }
-    return strnlen(str, max_len);
+    while (len < max_len && str[len] != '\0') {
+        ++len;
+    }
+    return len;
 }
 
 /// @brief 比较两个字符串

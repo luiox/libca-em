@@ -4,12 +4,6 @@ target("em_shell")
     add_files("shell.c")
     add_deps("em_base")
 
-target("em_shell_static")
-    set_kind("static")
-    set_group("em")
-    add_files("shell.c")
-    add_deps("em_base")
-
 target("shell_example")
     set_kind("binary")
     set_group("example")

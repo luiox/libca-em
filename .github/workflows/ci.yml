@@ -1,6 +1,6 @@
 # libca-em CI（Linux + Windows × x86 / x64 / aarch64）
 #
-# 范围：全部 em 模块 + unittests/ 下 62 个主机可跑的 test-* 二进制
+# 范围：全部 em 模块 + unittests/ 下 64 个主机可跑的 test-* 二进制
 # （自研 em_test 框架，成功退出 0，失败非 0）。
 #
 # 说明：
@@ -14,7 +14,7 @@
 # 矩阵（构建 + 运行单测）：
 # - linux x64：原生构建直跑。
 # - linux i386：gcc-multilib（-m32）构建，x64 内核直跑 32 位测试。
-# - linux aarch64：aarch64-linux-gnu-gcc 交叉构建，qemu-user-static 运行测试。
+# - linux aarch64：aarch64-linux-gnu-gcc 交叉构建，qemu-user 运行测试。
 # - windows x64：MSVC 原生构建直跑。
 # - windows x86：MSVC 交叉构建，测试经 WoW64 直跑。
 # - windows arm64：windows-11-arm 原生 runner，原生构建直跑。
@@ -63,9 +63,11 @@ jobs:
           - os: ubuntu-latest
             plat: linux
             arch: aarch64
-            apt-packages: "gcc-aarch64-linux-gnu g++-aarch64-linux-gnu qemu-user-static"
+            # Ubuntu 26.04 起 qemu-user-static 变为虚包，由 qemu-user-binfmt 提供，
+            # 且二进制不再带 -static 后缀（qemu-aarch64）。
+            apt-packages: "gcc-aarch64-linux-gnu g++-aarch64-linux-gnu qemu-user-binfmt"
             cross: "aarch64-linux-gnu-"
-            run-prefix: "qemu-aarch64-static -L /usr/aarch64-linux-gnu"
+            run-prefix: "qemu-aarch64 -L /usr/aarch64-linux-gnu"
           # ---- Windows ----
           - os: windows-latest
             plat: windows
